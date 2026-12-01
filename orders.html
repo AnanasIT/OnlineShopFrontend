@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои заказы — OnlineShop</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">OnlineShop</a>
+    <div class="nav-links">
+      <a href="index.html">🏠 Каталог</a>
+      <a href="orders.html" class="active">📦 Мои заказы</a>
+      <a href="admin.html" id="admin-link" style="display:none">⚙️ Админка</a>
+      <a href="admin-reports.html" id="reports-link" style="display:none">📊 Отчёты</a>
+      <a href="#" id="logout-link">🚪 Выйти</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Мои заказы</h1>
+    <p class="subtitle">История ваших покупок</p>
+    <div id="orders">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

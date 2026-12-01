@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Отчёты — OnlineShop</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">OnlineShop</a>
+    <div class="nav-links">
+      <a href="index.html">🏠 Каталог</a>
+      <a href="orders.html">📦 Мои заказы</a>
+      <a href="admin.html">⚙️ Админка</a>
+      <a href="admin-reports.html" class="active">📊 Отчёты</a>
+      <a href="#" id="logout-link">🚪 Выйти</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Отчёты</h1>
+    <p class="subtitle">Продажи по категориям за период</p>
+
+    <div class="card" style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
+      <div class="form-group" style="margin:0;flex:1;min-width:200px">
+        <label>С даты</label>
+        <input type="date" id="report-from" class="form-control">
+      </div>
+      <div class="form-group" style="margin:0;flex:1;min-width:200px">
+        <label>По дату</label>
+        <input type="date" id="report-to" class="form-control">
+      </div>
+      <button class="btn btn-primary" onclick="buildReport()">📊 Построить</button>
+    </div>
+
+    <div id="report-result" style="margin-top:24px"></div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

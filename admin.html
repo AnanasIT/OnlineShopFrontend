@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админка — OnlineShop</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">OnlineShop</a>
+    <div class="nav-links">
+      <a href="index.html">🏠 Каталог</a>
+      <a href="orders.html">📦 Мои заказы</a>
+      <a href="admin.html" class="active">⚙️ Админка</a>
+      <a href="admin-reports.html">📊 Отчёты</a>
+      <a href="#" id="logout-link">🚪 Выйти</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Админка</h1>
+    <p class="subtitle">Управление категориями и товарами</p>
+
+    <div class="auth-tabs" style="max-width:400px">
+      <button class="auth-tab active" onclick="switchTab('categories')">Категории</button>
+      <button class="auth-tab" onclick="switchTab('products')">Товары</button>
+    </div>
+
+    <!-- Категории -->
+    <div id="tab-categories">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h2>Категории</h2>
+        <button class="btn btn-primary" onclick="openCategoryForm()">➕ Новая категория</button>
+      </div>
+      <div id="categories-list"><div class="spinner"></div></div>
+    </div>
+
+    <!-- Товары -->
+    <div id="tab-products" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h2>Товары</h2>
+        <button class="btn btn-primary" onclick="openProductForm()">➕ Новый товар</button>
+      </div>
+      <div id="products-list"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <!-- Модалка категории -->
+  <div id="category-modal" class="modal" style="display:none">
+    <div class="modal-content">
+      <h2 id="category-modal-title">Новая категория</h2>
+      <form id="category-form">
+        <input type="hidden" id="category-id">
+        <div class="form-group">
+          <label>Название</label>
+          <input type="text" id="category-name" class="form-control" required maxlength="100">
+        </div>
+        <div class="form-group">
+          <label>Slug (URL)</label>
+          <input type="text" id="category-slug" class="form-control" required maxlength="100"
+                 pattern="[a-z0-9-]+" title="Только строчная латиница, цифры, дефис">
+        </div>
+        <div class="form-group">
+          <label>Родительская категория (необязательно)</label>
+          <select id="category-parent" class="form-control">
+            <option value="">— нет —</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="submit" class="btn btn-primary" style="flex:1">Сохранить</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('category-modal')">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модалка товара -->
+  <div id="product-modal" class="modal" style="display:none">
+    <div class="modal-content">
+      <h2 id="product-modal-title">Новый товар</h2>
+      <form id="product-form">
+        <input type="hidden" id="product-id">
+        <div class="form-group">
+          <label>Название</label>
+          <input type="text" id="product-name" class="form-control" required maxlength="200">
+        </div>
+        <div class="form-group">
+          <label>Описание</label>
+          <textarea id="product-description" class="form-control" required maxlength="4000" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Цена (₽)</label>
+          <input type="number" id="product-price" class="form-control" required min="0.01" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>Количество на складе</label>
+          <input type="number" id="product-stock" class="form-control" required min="0">
+        </div>
+        <div class="form-group">
+          <label>Категория</label>
+          <select id="product-category" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label>URL картинки</label>
+          <input type="url" id="product-image" class="form-control" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="product-active" checked> Активен
+          </label>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="submit" class="btn btn-primary" style="flex:1">Сохранить</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('product-modal')">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
